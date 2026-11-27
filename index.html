@@ -108,6 +108,44 @@
   .sources li{margin-bottom:8px}
   .spec-tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:var(--sand);color:var(--muted);padding:3px 9px;border-radius:999px;margin-left:8px;vertical-align:middle}
 
+  /* Reading progress */
+  .progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--teal);z-index:60;transition:width .08s linear}
+
+  /* Mobile jump bar */
+  .jumpbar{display:none}
+  @media (max-width:960px){
+    .jumpbar{display:block;position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);border-bottom:1px solid var(--rule);backdrop-filter:blur(6px)}
+    article h2{scroll-margin-top:64px}
+  }
+  .jumpbar button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;background:none;border:0;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;text-align:left}
+  .jumpbar .jb-label{display:flex;align-items:center;min-width:0;gap:8px}
+  .jumpbar .k{flex:none;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+  .jumpbar #jb-current{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+  .jumpbar .chev{flex:none;transition:transform .2s}
+  .jumpbar.open .chev{transform:rotate(180deg)}
+  .jumpbar ol{display:none;list-style:none;margin:0;padding:6px 12px 12px;max-height:60vh;overflow:auto;border-top:1px solid var(--rule)}
+  .jumpbar.open ol{display:block}
+  .jumpbar ol a{display:block;padding:9px 8px;color:var(--body);text-decoration:none;font-size:15px;border-radius:6px;line-height:1.4}
+  .jumpbar ol a:hover{background:var(--sand)}
+
+  /* Cost calculator */
+  .calc{border:1px solid var(--teal);border-radius:12px;background:var(--card);margin:26px 0 30px;overflow:hidden}
+  .calc-head{background:var(--teal-soft);padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+  .calc-head button{white-space:nowrap;background:none;border:0;padding:0;font:inherit;font-size:13px;text-transform:none;letter-spacing:0;font-weight:500;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .calc-body{padding:20px}
+  .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+  .calc label span{display:block;font-size:13.5px;color:var(--muted);margin-bottom:6px;line-height:1.4}
+  .calc input{width:100%;height:44px;border:1px solid var(--rule);border-radius:8px;padding:0 12px;font:inherit;font-size:16px;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--paper)}
+  .calc input:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+  .calc-out{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px;padding-top:18px;border-top:1px solid var(--rule)}
+  .calc-out div{background:var(--sand);border-radius:10px;padding:12px 14px}
+  .calc-out small{display:block;font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+  .calc-out b{display:block;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums;margin-top:2px;line-height:1.3}
+  .calc-out .hl{background:var(--teal-soft)}
+  .calc-out .hl b{color:var(--teal)}
+  .calc-note{font-size:13.5px;color:var(--muted);margin:14px 0 0}
+  @media (max-width:600px){.calc-grid,.calc-out{grid-template-columns:1fr}}
+
   footer{border-top:1px solid var(--rule);background:var(--card);color:var(--muted);font-size:14px}
   footer .site-inner{flex-wrap:wrap;gap:8px}
 
@@ -121,13 +159,15 @@
     figcaption{position:sticky;left:0;max-width:calc(100vw - 74px)}
   }
   @media print{
-    .spec,nav.toc,.score{display:none}
+    .spec,nav.toc,.score,.progress,.jumpbar,.calc{display:none}
     .layout{display:block}
     a{color:var(--ink)}
   }
 </style>
 </head>
 <body>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
 
 <div class="spec"><strong>Spec writing sample.</strong> Tallyroom is a fictional brand. Guide written by Nijandhan Muthu.</div>
 
@@ -153,6 +193,25 @@
   <p class="dek">For the people who run supply rooms in campuses, hospitals and large organizations, and the leaders who approve their budgets.</p>
   <div class="meta"><span>By <b>Nijandhan Muthu</b></span><span>About 15 minutes to read</span><span>November 2026</span></div>
 </section>
+
+<div class="jumpbar" id="jumpbar">
+  <button type="button" id="jb-toggle" aria-expanded="false" aria-controls="jb-list">
+    <span class="jb-label"><span class="k">Jump to</span><span id="jb-current">Why stockroom problems are trust problems</span></span>
+    <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+  </button>
+  <ol id="jb-list">
+    <li><a href="#why">Why stockroom problems are trust problems</a></li>
+    <li><a href="#setup">Setting up stock</a></li>
+    <li><a href="#receiving">Receiving and storing</a></li>
+    <li><a href="#issuing">Requesting and issuing</a></li>
+    <li><a href="#counting">Counting</a></li>
+    <li><a href="#outgrown">Signs you've outgrown spreadsheets</a></li>
+    <li><a href="#budget">Making the case for budget</a></li>
+    <li><a href="#tallyroom">Where Tallyroom fits</a></li>
+    <li><a href="#questions">Open questions</a></li>
+    <li><a href="#sources">Sources</a></li>
+  </ol>
+</div>
 
 <div class="layout">
   <nav class="toc" aria-label="On this page">
@@ -512,7 +571,25 @@
         <li>At a loaded labor cost of $40 an hour, that's about <strong>$12,800 a year</strong> in searching time alone, before rush orders, write-offs or admin time.</li>
       </ul>
     </div>
-    <p>One number like that, built from your own tally, usually gets more attention than a page of complaints.</p>
+    <p>One number like that, built from your own tally, usually gets more attention than a page of complaints. Try it with your own figures:</p>
+
+    <div class="calc" id="calc">
+      <div class="calc-head"><span>Search-cost calculator</span><button type="button" id="calc-reset">Reset to example</button></div>
+      <div class="calc-body">
+        <div class="calc-grid">
+          <label><span>Staff who use the supply room</span><input id="c-staff" type="number" min="0" step="1" value="40" inputmode="numeric"></label>
+          <label><span>Minutes each person loses per week</span><input id="c-mins" type="number" min="0" step="1" value="10" inputmode="numeric"></label>
+          <label><span>Working weeks per year</span><input id="c-weeks" type="number" min="0" max="52" step="1" value="48" inputmode="numeric"></label>
+          <label><span>Loaded labor cost per hour ($)</span><input id="c-rate" type="number" min="0" step="1" value="40" inputmode="decimal"></label>
+        </div>
+        <div class="calc-out" aria-live="polite">
+          <div><small>Hours lost per week</small><b id="o-week">6.7</b></div>
+          <div><small>Hours lost per year</small><b id="o-year">320</b></div>
+          <div class="hl"><small>Cost per year</small><b id="o-cost">$12,800</b></div>
+        </div>
+        <p class="calc-note">Searching time only. Rush orders, write-offs and admin time come on top.</p>
+      </div>
+    </div>
 
     <h3>Agree on how you'll measure success</h3>
     <p>Before asking for money, agree with your approver on a few measures you will track before and after any change. AHRMM's <a href="https://www.ahrmm.org/keys">supply chain performance indicators</a> are a useful reference for healthcare teams, and the same ideas apply elsewhere:</p>
@@ -608,17 +685,60 @@
     boxes.forEach(function(b){ b.addEventListener('change', update); });
   })();
 
-  // Table of contents highlight
+  // Table of contents highlight, mobile jump bar label, reading progress
   (function(){
     var links = Array.prototype.slice.call(document.querySelectorAll('nav.toc a'));
-    var targets = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
-    if(!('IntersectionObserver' in window)) return;
-    var current = null;
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ if(e.isIntersecting){ current = e.target.id; } });
-      links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#' + current); });
-    }, {rootMargin:'0px 0px -70% 0px'});
-    targets.forEach(function(t){ if(t) io.observe(t); });
+    var heads = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+    var jbCurrent = document.getElementById('jb-current');
+    var progress = document.getElementById('progress');
+    var ticking = false;
+    function update(){
+      var y = window.scrollY || document.documentElement.scrollTop;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = (max > 0 ? Math.min(100, y / max * 100) : 0) + '%';
+      var current = 0;
+      heads.forEach(function(h, i){ if(h && h.getBoundingClientRect().top <= 140) current = i; });
+      if(max > 0 && y >= max - 4) current = heads.length - 1;
+      links.forEach(function(a, i){ a.classList.toggle('active', i === current); });
+      if(jbCurrent) jbCurrent.textContent = links[current].textContent;
+      ticking = false;
+    }
+    window.addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(update); } }, {passive:true});
+    window.addEventListener('resize', update);
+    update();
+
+    var bar = document.getElementById('jumpbar');
+    var toggle = document.getElementById('jb-toggle');
+    toggle.addEventListener('click', function(){
+      var open = bar.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+    bar.querySelectorAll('ol a').forEach(function(a){
+      a.addEventListener('click', function(){ bar.classList.remove('open'); toggle.setAttribute('aria-expanded','false'); });
+    });
+  })();
+
+  // Search-cost calculator
+  (function(){
+    var ids = ['c-staff','c-mins','c-weeks','c-rate'];
+    var defaults = [40, 10, 48, 40];
+    var inputs = ids.map(function(id){ return document.getElementById(id); });
+    var oWeek = document.getElementById('o-week'), oYear = document.getElementById('o-year'), oCost = document.getElementById('o-cost');
+    var n1 = new Intl.NumberFormat('en-US', {maximumFractionDigits:1});
+    var money = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD', maximumFractionDigits:0});
+    function val(el){ var v = parseFloat(el.value); return isNaN(v) || v < 0 ? 0 : v; }
+    function calc(){
+      var weekHours = val(inputs[0]) * val(inputs[1]) / 60;
+      var yearHours = weekHours * Math.min(52, val(inputs[2]));
+      oWeek.textContent = n1.format(weekHours);
+      oYear.textContent = n1.format(Math.round(yearHours));
+      oCost.textContent = money.format(Math.round(yearHours * val(inputs[3])));
+    }
+    inputs.forEach(function(el){ el.addEventListener('input', calc); });
+    document.getElementById('calc-reset').addEventListener('click', function(){
+      inputs.forEach(function(el, i){ el.value = defaults[i]; }); calc();
+    });
+    calc();
   })();
 </script>
 </body>
