@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Stockroom You Can Trust | Tallyroom Guides</title>
+<meta name="description" content="A practical guide to knowing what you have, where it is, and who took it, for people who run supply rooms in campuses, hospitals and large organizations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1c2628; --body:#2f3b3e; --muted:#5f6d71; --rule:#e4e1da; --paper:#fbfaf7; --card:#ffffff;
+    --teal:#0f766e; --teal-soft:#e3f1ef; --coral:#c2410c; --coral-soft:#fbe9df; --sand:#f3efe6;
+    --serif:"Source Serif 4", Georgia, "Times New Roman", serif;
+    --sans:"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--body);font-family:var(--sans);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:var(--teal);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  a:hover{text-decoration-thickness:2px}
+
+  /* Spec banner + header */
+  .spec{background:var(--ink);color:#e9eeee;font-size:13.5px;text-align:center;padding:8px 16px;line-height:1.5}
+  .spec strong{color:#fff}
+  header.site{border-bottom:1px solid var(--rule);background:var(--card)}
+  .site-inner{max-width:1160px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);font-size:18px;letter-spacing:-.01em;text-decoration:none}
+  .crumbs{font-size:14px;color:var(--muted)}
+
+  /* Hero */
+  .hero{max-width:1160px;margin:0 auto;padding:56px 24px 28px}
+  .eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+  h1{font-family:var(--serif);color:var(--ink);font-weight:700;font-size:clamp(32px,4.6vw,50px);line-height:1.12;letter-spacing:-.015em;margin:12px 0 16px;max-width:880px}
+  .dek{font-size:20px;color:var(--muted);max-width:760px;margin:0 0 22px;line-height:1.55}
+  .meta{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 18px}
+  .meta b{color:var(--ink);font-weight:600}
+
+  /* Layout */
+  .layout{max-width:1160px;margin:0 auto;padding:8px 24px 80px;display:grid;grid-template-columns:240px minmax(0,700px);gap:64px}
+  nav.toc{position:sticky;top:24px;align-self:start;font-size:14px;padding-top:30px}
+  nav.toc p{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+  nav.toc ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--rule)}
+  nav.toc li a{display:block;padding:6px 0 6px 14px;margin-left:-2px;border-left:2px solid transparent;color:var(--muted);text-decoration:none;line-height:1.4}
+  nav.toc li a:hover{color:var(--ink)}
+  nav.toc li a.active{color:var(--teal);border-left-color:var(--teal);font-weight:500}
+  @media (max-width:960px){.layout{grid-template-columns:1fr;gap:0}nav.toc{display:none}}
+
+  article{min-width:0}
+  article h2{font-family:var(--serif);color:var(--ink);font-size:31px;line-height:1.2;letter-spacing:-.01em;margin:64px 0 14px;scroll-margin-top:24px}
+  article h3{color:var(--ink);font-size:19px;font-weight:600;margin:36px 0 8px}
+  article p{margin:0 0 18px}
+  article ul, article ol{margin:0 0 20px;padding-left:24px}
+  article li{margin:0 0 9px;padding-left:4px}
+  article strong{color:var(--ink);font-weight:600}
+  .lead{font-size:19px;color:var(--ink)}
+
+  /* Callouts */
+  .callout{background:var(--sand);border-radius:10px;padding:18px 22px;margin:26px 0;font-size:16px}
+  .callout p:last-child{margin-bottom:0}
+  .callout.teal{background:var(--teal-soft)}
+  .callout.warn{background:var(--coral-soft)}
+  .callout .label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:4px}
+  .callout.warn .label{color:var(--coral)}
+  .formula{font-variant-numeric:tabular-nums}
+  .formula li{margin-bottom:6px}
+
+  /* Tables */
+  .table-wrap{overflow-x:auto;margin:8px 0 26px;border:1px solid var(--rule);border-radius:10px;background:var(--card)}
+  table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5}
+  th,td{text-align:left;padding:11px 16px;border-bottom:1px solid var(--rule);vertical-align:top}
+  th{background:var(--sand);color:var(--ink);font-weight:600;font-size:13.5px}
+  tr:last-child td{border-bottom:0}
+  td:first-child{font-weight:500;color:var(--ink)}
+
+  /* Figures */
+  figure{margin:30px 0 34px;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:22px 20px 16px}
+  figure svg{display:block;width:100%;height:auto}
+  figcaption{font-size:14px;color:var(--muted);margin-top:12px;line-height:1.55}
+  figcaption b{color:var(--ink);font-weight:600}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--body);margin:0 0 12px}
+  .legend span{display:inline-flex;align-items:center;gap:8px}
+  .swatch{width:22px;height:3px;border-radius:2px;display:inline-block}
+
+  /* Checklist */
+  .checklist{list-style:none;padding:0;margin:0 0 18px;counter-reset:c}
+  .checklist li{padding:0;margin:0 0 8px}
+  .checklist label{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:12px 16px;cursor:pointer;line-height:1.5;transition:border-color .15s, background .15s}
+  .checklist label:hover{border-color:#c9c4b8}
+  .checklist input{appearance:none;-webkit-appearance:none;flex:none;width:20px;height:20px;margin:2px 0 0;border:1.5px solid #a9a49a;border-radius:5px;background:#fff;display:grid;place-content:center;cursor:pointer}
+  .checklist input::after{content:"";width:10px;height:6px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px);opacity:0}
+  .checklist input:checked{background:var(--teal);border-color:var(--teal)}
+  .checklist input:checked::after{opacity:1}
+  .checklist input:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+  .checklist label:has(input:checked){border-color:var(--teal);background:#f6fbfa}
+  .score{background:var(--ink);color:#fff;border-radius:12px;padding:16px 20px;margin:18px 0 26px;font-size:15.5px;line-height:1.5;box-shadow:0 8px 24px rgba(28,38,40,.18)}
+  .score b{font-size:17px}
+  .score .bar{height:6px;background:rgba(255,255,255,.18);border-radius:3px;margin:10px 0 8px;overflow:hidden}
+  .score .bar i{display:block;height:100%;width:0;background:#5eead4;border-radius:3px;transition:width .25s, background .25s}
+
+  /* Product + notes */
+  .product{border:1px solid var(--teal);background:var(--card);border-radius:12px;padding:6px 26px 10px;margin-top:20px}
+  .product h2{margin-top:26px}
+  .notes{border-top:1px solid var(--rule);margin-top:64px}
+  .notes h2{font-size:24px}
+  .sources{font-size:14.5px;line-height:1.6;padding-left:20px}
+  .sources li{margin-bottom:8px}
+  .spec-tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:var(--sand);color:var(--muted);padding:3px 9px;border-radius:999px;margin-left:8px;vertical-align:middle}
+
+  footer{border-top:1px solid var(--rule);background:var(--card);color:var(--muted);font-size:14px}
+  footer .site-inner{flex-wrap:wrap;gap:8px}
+
+  @media (max-width:600px){
+    body{font-size:16.5px}
+    .hero{padding-top:36px}
+    .dek{font-size:18px}
+    article h2{font-size:26px;margin-top:52px}
+    figure{padding:16px 12px 12px;overflow-x:auto}
+    figure svg{min-width:600px}
+    figcaption{position:sticky;left:0;max-width:calc(100vw - 74px)}
+  }
+  @media print{
+    .spec,nav.toc,.score{display:none}
+    .layout{display:block}
+    a{color:var(--ink)}
+  }
+</style>
+</head>
+<body>
+
+<div class="spec"><strong>Spec writing sample.</strong> Tallyroom is a fictional brand. Guide written by Nijandhan Muthu.</div>
+
+<header class="site">
+  <div class="site-inner">
+    <span class="brand" aria-label="Tallyroom">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+        <rect width="28" height="28" rx="7" fill="#0f766e"/>
+        <g stroke="#fff" stroke-width="2.2" stroke-linecap="round">
+          <line x1="8" y1="8" x2="8" y2="20"/><line x1="12" y1="8" x2="12" y2="20"/><line x1="16" y1="8" x2="16" y2="20"/><line x1="20" y1="8" x2="20" y2="20"/>
+          <line x1="6" y1="17" x2="22" y2="11"/>
+        </g>
+      </svg>
+      Tallyroom
+    </span>
+    <span class="crumbs">Resources &nbsp;/&nbsp; Guides</span>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">Guide &middot; Stockroom operations</div>
+  <h1>The Stockroom You Can Trust: A Practical Guide to Knowing What You Have, Where It Is, and Who Took It</h1>
+  <p class="dek">For the people who run supply rooms in campuses, hospitals and large organizations, and the leaders who approve their budgets.</p>
+  <div class="meta"><span>By <b>Nijandhan Muthu</b></span><span>About 15 minutes to read</span><span>November 2026</span></div>
+</section>
+
+<div class="layout">
+  <nav class="toc" aria-label="On this page">
+    <p>On this page</p>
+    <ol>
+      <li><a href="#why">Why stockroom problems are trust problems</a></li>
+      <li><a href="#setup">Setting up stock</a></li>
+      <li><a href="#receiving">Receiving and storing</a></li>
+      <li><a href="#issuing">Requesting and issuing</a></li>
+      <li><a href="#counting">Counting</a></li>
+      <li><a href="#outgrown">Signs you've outgrown spreadsheets</a></li>
+      <li><a href="#budget">Making the case for budget</a></li>
+      <li><a href="#tallyroom">Where Tallyroom fits</a></li>
+      <li><a href="#questions">Open questions</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol>
+  </nav>
+
+  <article>
+
+    <h2 id="why">Why stockroom problems are really trust problems</h2>
+    <p class="lead">A stockroom people can trust answers three questions without anyone walking over to check: what do we have, where is it, and who took it?</p>
+    <p>When those answers are reliable, the room mostly runs itself. Staff request what they need, the shelves get refilled before they run empty, and the budget holder can see where the money went.</p>
+    <p>When the answers stop being reliable, people change how they behave. A nurse who has twice found an empty bin starts keeping a private stash in a drawer. A lab manager places a rush order "just in case." A facilities tech skips the request form because the form never matched the shelf anyway. Each of those choices makes the records a little less true, which makes the next person trust them a little less.</p>
+    <p>The cost of that loop is mostly time. A 2014 study in the <em>Journal of Nursing Administration</em> followed emergency department nurses at one hospital and logged every trip out of a patient's room to find supplies. Before the unit stocked common items in each room, nurses left rooms about eight times per eight-hour shift and spent <a href="https://healthdesign.org/system/files/Richardson_Rupp_Long_Urquhart_Ricart_Newcomb_Myers_Kane-2014-CHD-KPS.pdf">around 16 minutes per shift away from the bedside looking for supplies</a>. Afterward, that fell to about 2 minutes. Campus and office stockrooms rarely measure this time at all, so the budget section below shows how to measure it in your own supply room.</p>
+    <p>This guide follows an item through its life in the stockroom:</p>
+
+    <figure aria-labelledby="fig1cap">
+      <svg viewBox="0 0 660 190" role="img" aria-label="Five stages of an item's life in the stockroom: set up, receive, store, issue, count, with a loop from count back to set up.">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a948f"/></marker>
+          <marker id="arrT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/></marker>
+        </defs>
+        <g font-family="Inter, Arial, sans-serif" text-anchor="middle">
+          <g>
+            <rect x="8" y="34" width="108" height="76" rx="10" fill="#e3f1ef" stroke="#0f766e"/>
+            <text x="62" y="64" font-size="15" font-weight="600" fill="#1c2628">1. Set up</text>
+            <text x="62" y="86" font-size="12" fill="#5f6d71">record, home,</text><text x="62" y="101" font-size="12" fill="#5f6d71">stock levels</text>
+          </g>
+          <g>
+            <rect x="141" y="34" width="108" height="76" rx="10" fill="#fff" stroke="#c9c4b8"/>
+            <text x="195" y="64" font-size="15" font-weight="600" fill="#1c2628">2. Receive</text>
+            <text x="195" y="86" font-size="12" fill="#5f6d71">count, log</text><text x="195" y="101" font-size="12" fill="#5f6d71">differences</text>
+          </g>
+          <g>
+            <rect x="274" y="34" width="108" height="76" rx="10" fill="#fff" stroke="#c9c4b8"/>
+            <text x="328" y="64" font-size="15" font-weight="600" fill="#1c2628">3. Store</text>
+            <text x="328" y="86" font-size="12" fill="#5f6d71">put away,</text><text x="328" y="101" font-size="12" fill="#5f6d71">FEFO</text>
+          </g>
+          <g>
+            <rect x="407" y="34" width="108" height="76" rx="10" fill="#fff" stroke="#c9c4b8"/>
+            <text x="461" y="64" font-size="15" font-weight="600" fill="#1c2628">4. Issue</text>
+            <text x="461" y="86" font-size="12" fill="#5f6d71">who took</text><text x="461" y="101" font-size="12" fill="#5f6d71">what, for whom</text>
+          </g>
+          <g>
+            <rect x="540" y="34" width="108" height="76" rx="10" fill="#fff" stroke="#c9c4b8"/>
+            <text x="594" y="64" font-size="15" font-weight="600" fill="#1c2628">5. Count</text>
+            <text x="594" y="86" font-size="12" fill="#5f6d71">find drift,</text><text x="594" y="101" font-size="12" fill="#5f6d71">fix the cause</text>
+          </g>
+          <g stroke="#8a948f" stroke-width="1.6" fill="none">
+            <line x1="117" y1="72" x2="138" y2="72" marker-end="url(#arr)"/>
+            <line x1="250" y1="72" x2="271" y2="72" marker-end="url(#arr)"/>
+            <line x1="383" y1="72" x2="404" y2="72" marker-end="url(#arr)"/>
+            <line x1="516" y1="72" x2="537" y2="72" marker-end="url(#arr)"/>
+          </g>
+          <path d="M594,112 C594,160 62,160 62,114" fill="none" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrT)"/>
+          <text x="328" y="176" font-size="12.5" fill="#0f766e" font-weight="500">What each count finds feeds back into your records and stock levels</text>
+        </g>
+      </svg>
+      <figcaption id="fig1cap"><b>An item's life in the stockroom.</b> Most "missing stock" starts at one of the first four stages. Counting is how you find out which one.</figcaption>
+    </figure>
+
+    <p>The sections below take each stage in turn. Then the guide covers how to tell when spreadsheets and paper logs have stopped keeping up, and how to make that case to the person who signs off on the budget.</p>
+
+    <h2 id="setup">Setting up stock: one record, a known home, clear levels</h2>
+    <p>Most stockroom confusion starts before a single box arrives. If an item has three names, two shelves and no agreed quantity, careful counting won't make the records match reality.</p>
+    <p>Good setup comes down to four decisions for every item you stock.</p>
+
+    <h3>1. Give each item one record</h3>
+    <p>Pick a single name and ID for each item and use it everywhere: on the bin label, the request form and the purchase order. "Nitrile gloves, medium, box of 100" is one item. "Gloves (M)," "Med gloves" and "Blue gloves" are the same item recorded three times.</p>
+    <p>Each record should also say what one unit is. If you receive by the case but issue by the box, write down how many boxes are in a case. Otherwise the count drifts every time someone converts in their head.</p>
+
+    <h3>2. Give each item a home</h3>
+    <p>Every item needs a named location, such as a room, shelf and bin, and the bin label should match the record. A short location code, like <em>B-03-2</em> for aisle B, shelf 3, bin 2, is enough for most supply rooms.</p>
+    <p>In a single office supply closet, one home per item is the goal. Hospitals and campuses usually work differently. A central store receives most deliveries and refills many smaller locations: nursing unit closets, lab benches, facilities shops, department cupboards. University of California policy, for example, covers both <a href="https://policy.ucop.edu/doc/3220481">central stores and department storerooms</a> as parts of one inventory system.</p>
+
+    <figure aria-labelledby="fig2cap">
+      <svg viewBox="0 0 660 290" role="img" aria-label="A central store receives deliveries and transfers stock to four satellite locations, each with its own stock levels.">
+        <defs>
+          <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/></marker>
+          <marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a948f"/></marker>
+        </defs>
+        <g font-family="Inter, Arial, sans-serif">
+          <text x="22" y="134" font-size="12.5" fill="#5f6d71">Supplier</text>
+          <text x="22" y="150" font-size="12.5" fill="#5f6d71">deliveries</text>
+          <line x1="92" y1="140" x2="150" y2="140" stroke="#8a948f" stroke-width="1.6" marker-end="url(#arr3)"/>
+          <rect x="154" y="88" width="160" height="104" rx="12" fill="#e3f1ef" stroke="#0f766e" stroke-width="1.5"/>
+          <text x="234" y="124" text-anchor="middle" font-size="16" font-weight="700" fill="#1c2628">Central store</text>
+          <text x="234" y="146" text-anchor="middle" font-size="12.5" fill="#3d4a4d">receives, counts,</text>
+          <text x="234" y="163" text-anchor="middle" font-size="12.5" fill="#3d4a4d">refills satellites</text>
+
+          <g stroke="#0f766e" stroke-width="1.6" fill="none">
+            <path d="M316,112 C380,112 390,40 446,40" marker-end="url(#arr2)"/>
+            <path d="M316,130 C380,130 392,108 446,108" marker-end="url(#arr2)"/>
+            <path d="M316,152 C380,152 392,176 446,176" marker-end="url(#arr2)"/>
+            <path d="M316,170 C380,170 390,244 446,244" marker-end="url(#arr2)"/>
+          </g>
+          <g>
+            <rect x="450" y="18" width="190" height="46" rx="9" fill="#fff" stroke="#c9c4b8"/>
+            <text x="464" y="38" font-size="13.5" font-weight="600" fill="#1c2628">ED supply closet</text>
+            <text x="464" y="55" font-size="12" fill="#5f6d71">own par + reorder point</text>
+            <rect x="450" y="86" width="190" height="46" rx="9" fill="#fff" stroke="#c9c4b8"/>
+            <text x="464" y="106" font-size="13.5" font-weight="600" fill="#1c2628">Lab bench store</text>
+            <text x="464" y="123" font-size="12" fill="#5f6d71">own par + reorder point</text>
+            <rect x="450" y="154" width="190" height="46" rx="9" fill="#fff" stroke="#c9c4b8"/>
+            <text x="464" y="174" font-size="13.5" font-weight="600" fill="#1c2628">Facilities shop</text>
+            <text x="464" y="191" font-size="12" fill="#5f6d71">own par + reorder point</text>
+            <rect x="450" y="222" width="190" height="46" rx="9" fill="#fff" stroke="#c9c4b8"/>
+            <text x="464" y="242" font-size="13.5" font-weight="600" fill="#1c2628">Department cupboard</text>
+            <text x="464" y="259" font-size="12" fill="#5f6d71">own par + reorder point</text>
+          </g>
+          <rect x="154" y="216" width="236" height="52" rx="9" fill="#fbfaf7" stroke="#e4e1da"/>
+          <text x="168" y="237" font-size="12.5" font-weight="600" fill="#0f766e">A transfer, not usage</text>
+          <text x="168" y="255" font-size="12.5" fill="#3d4a4d">Central &#8722;20 boxes, closet +20 boxes</text>
+        </g>
+      </svg>
+      <figcaption id="fig2cap"><b>Central store and satellite locations.</b> Each location has its own stock levels, and every move between them is recorded as a transfer, so both counts stay true.</figcaption>
+    </figure>
+
+    <p>In that setup, treat every location as its own place on the record:</p>
+    <ul>
+      <li><strong>Give each satellite location its own list of items and its own stock levels.</strong> A busy emergency department closet and a quiet outpatient clinic should not share the same numbers.</li>
+      <li><strong>Record refills as transfers between locations.</strong> When 20 boxes move from central stores to a unit closet, the central count goes down by 20 and the closet count goes up by 20. Nothing has been used yet.</li>
+      <li><strong>Decide where stock is "used" for budget purposes.</strong> Some organizations charge a department when stock leaves central stores. Others charge only when it leaves the satellite shelf. Either works, but everyone needs to know which one you use.</li>
+    </ul>
+
+    <h3>3. Set stock levels that match how you refill</h3>
+    <p>Two terms come up in almost every supply room:</p>
+    <ul>
+      <li><strong>Par level</strong> is the target quantity you refill up to. Healthcare teams use the term widely, and AHRMM teaches <a href="https://www.ahrmm.org/setting-par-levels">setting par levels</a> as a core supply skill.</li>
+      <li><strong>Reorder point</strong> is the low level that triggers an order.</li>
+    </ul>
+    <p>Which one you rely on depends on how often someone looks at the shelf. Here is the same item worked both ways: medium gloves in a unit supply closet.</p>
+
+    <div class="table-wrap"><table>
+      <thead><tr><th>Input</th><th>Value</th></tr></thead>
+      <tbody>
+        <tr><td>Average use</td><td>6 boxes per working day</td></tr>
+        <tr><td>Time for an order to arrive</td><td>3 working days</td></tr>
+        <tr><td>Buffer (safety stock)</td><td>2 days of use = 12 boxes</td></tr>
+      </tbody>
+    </table></div>
+
+    <p><strong>If you refill on a fixed schedule, use par.</strong> Say a stock clerk checks the closet every Monday. At each visit, they count and order enough to bring the item back up to par, every single time. There is no minimum to wait for. Because the next chance to order is a week away, par has to cover a full week plus the wait for delivery, plus the buffer:</p>
+    <div class="callout teal formula">
+      <div class="label">Weekly refill</div>
+      <ul>
+        <li><strong>Par level</strong> = 6 &times; (5 days until the next check + 3 days for delivery) + 12 = <strong>60 boxes</strong></li>
+        <li>Monday's count finds 28 boxes, and nothing is on order. The clerk orders 60 &minus; 28 = <strong>32 boxes</strong>.</li>
+        <li>If an earlier order is still on its way, subtract that too: <strong>order = par &minus; on the shelf &minus; already on order.</strong> This step prevents duplicate orders.</li>
+      </ul>
+    </div>
+    <p>The shelf will not show 60 boxes when the delivery arrives. Staff keep using gloves during the three-day wait, so the closet will hold about 28 &minus; 18 + 32 = 42 boxes. That is expected: par is sized to last until the following delivery, not to fill the shelf on delivery day.</p>
+
+    <p><strong>If stock is watched all the time, use a reorder point.</strong> With a two-bin system or software that tracks every sign-out, you don't have to wait for Monday. You order as soon as stock (on the shelf plus on order) drops to the reorder point. North Carolina State University's Supply Chain Resource Cooperative describes the reorder point as <a href="https://scm.ncsu.edu/?p=479">the demand expected during the lead time, plus safety stock</a>:</p>
+    <div class="callout teal formula">
+      <div class="label">Continuous watching</div>
+      <ul>
+        <li><strong>Reorder point</strong> = 6 &times; 3 days for delivery + 12 = <strong>30 boxes</strong></li>
+        <li>When stock reaches 30, order a set amount, such as a week's use of 30 boxes, or enough to reach a maximum you've agreed on.</li>
+      </ul>
+    </div>
+    <p>Mixing the two causes trouble. A weekly check that only orders below 30 boxes would skip an order at 31 boxes, and the closet would run out before the next delivery. The chart shows both versions over two weeks.</p>
+
+    <figure aria-labelledby="fig3cap">
+      <div class="legend" aria-hidden="true">
+        <span><i class="swatch" style="background:#0f766e"></i>Weekly check, always order up to par</span>
+        <span><i class="swatch" style="background:#c2410c"></i>Weekly check, only order below 30</span>
+      </div>
+      <svg viewBox="0 0 770 320" role="img" aria-label="Line chart of glove boxes on the shelf over ten working days. Ordering up to par every Monday keeps stock between 10 and 42 boxes. Ordering only below 30 boxes skips the first Monday at 31 boxes, then runs out from Tuesday to Thursday of week two.">
+        <g font-family="Inter, Arial, sans-serif" font-size="12">
+          <!-- stockout shading -->
+          <rect x="360" y="40" width="170" height="210" fill="#fbe9df"/>
+          <text x="445" y="104" text-anchor="middle" fill="#c2410c" font-weight="600" font-size="12.5">Out of stock</text>
+          <text x="445" y="120" text-anchor="middle" fill="#c2410c" font-size="12">about 3 days</text>
+          <!-- grid -->
+          <g stroke="#ece9e2" stroke-width="1">
+            <line x1="50" y1="250" x2="650" y2="250"/><line x1="50" y1="205" x2="650" y2="205"/><line x1="50" y1="130" x2="650" y2="130"/><line x1="50" y1="40" x2="650" y2="40"/>
+          </g>
+          <g fill="#5f6d71" text-anchor="end">
+            <text x="42" y="254">0</text><text x="42" y="209">15</text><text x="42" y="134">40</text><text x="42" y="44">70</text>
+          </g>
+          <!-- reference lines -->
+          <line x1="50" y1="70" x2="650" y2="70" stroke="#0f766e" stroke-dasharray="4 4" stroke-width="1.2"/>
+          <text x="658" y="74" fill="#0f766e" font-weight="600">Par 60</text>
+          <line x1="50" y1="160" x2="650" y2="160" stroke="#8a948f" stroke-dasharray="4 4" stroke-width="1.2"/>
+          <text x="658" y="157" fill="#5f6d71" font-weight="600">Reorder</text><text x="658" y="172" fill="#5f6d71" font-weight="600">point 30</text>
+          <!-- series: gate (coral) -->
+          <polyline points="50,157 350,247 360,250 530,250 530,73 650,109" fill="none" stroke="#c2410c" stroke-width="2.6" stroke-linejoin="round"/>
+          <!-- series: par (teal) -->
+          <polyline points="50,166 230,220 230,124 530,214 530,124 650,160" fill="none" stroke="#0f766e" stroke-width="2.6" stroke-linejoin="round"/>
+          <!-- annotations -->
+          <circle cx="50" cy="157" r="4" fill="#c2410c"/>
+          <text x="58" y="148" fill="#c2410c">31: no order placed</text>
+          <circle cx="230" cy="124" r="4" fill="#0f766e"/>
+          <text x="238" y="118" fill="#0f766e">Delivery: 42, not 60</text>
+          <circle cx="530" cy="73" r="4" fill="#c2410c"/>
+          <!-- x axis -->
+          <g fill="#5f6d71" text-anchor="middle">
+            <text x="50" y="272" font-weight="600" fill="#1c2628">Mon</text><text x="110" y="272">Tue</text><text x="170" y="272">Wed</text><text x="230" y="272">Thu</text><text x="290" y="272">Fri</text>
+            <text x="350" y="272" font-weight="600" fill="#1c2628">Mon</text><text x="410" y="272">Tue</text><text x="470" y="272">Wed</text><text x="530" y="272">Thu</text><text x="590" y="272">Fri</text>
+            <text x="650" y="272" font-weight="600" fill="#1c2628">Mon</text>
+          </g>
+          <text x="50" y="300" fill="#5f6d71">Boxes on the shelf &middot; bold days are weekly checks &middot; deliveries arrive 3 working days after an order</text>
+        </g>
+      </svg>
+      <figcaption id="fig3cap"><b>Same item, same weekly check, two ordering rules.</b> Ordering up to par every Monday never runs out. Waiting for stock to drop below 30 skips the first order at 31 boxes, and the closet is empty for about three days before the next delivery.</figcaption>
+    </figure>
+
+    <p>Revisit your numbers a few times a year. Levels set in a quiet semester will run short in a busy one, and levels nobody has checked since a department moved tie up money on the shelf.</p>
+
+    <h3>4. Consider a two-bin system for high-use items</h3>
+    <p>In a <strong>two-bin system</strong>, each item gets two bins. Staff take from the front bin, and when it is empty, the bin itself is the signal to refill while the back bin keeps people supplied. It removes the daily count for those items. A <a href="https://dair.nps.edu/handle/123456789/2188">Naval Postgraduate School study at Navy Medical Center San Diego</a> found order cost and efficiency improved in all three departments it examined after two-bin was introduced, though the author notes other improvement work was under way at the same time.</p>
+    <p>None of this needs software to start. Someone has to make each decision, write it down and label the shelves to match.</p>
+
+    <h2 id="receiving">Receiving and storing: where errors quietly begin</h2>
+    <p>The receiving bench is where your records and your shelves either line up or start to drift apart. A short delivery that nobody notices, or a case logged as a box, becomes a "missing" item three weeks later. By then, nobody remembers why.</p>
+    <p>University receiving procedures are a good model, because they are written down and tested by auditors. The University of North Carolina at Chapel Hill, for example, inspects deliveries <a href="https://policies.unc.edu/TDClient/2833/Portal/KB/ArticleDet?ID=131547">item by item, recording condition and quantity</a> and sends any problems to its procurement team. Western University in Canada asks receivers to <a href="https://www.uwo.ca/finance/procurement/customs/receiving_of_shipments.html">check carton counts against the carrier's paperwork, then check contents against the packing slip and purchase order</a>.</p>
+    <p>For a supply room, that becomes a five-step routine:</p>
+    <ol>
+      <li><strong>Check the delivery before you sign.</strong> Count the cartons against the carrier's delivery note and write any visible damage on it while the driver is still there.</li>
+      <li><strong>Count what actually arrived.</strong> Open the cartons and count the contents against the packing slip and the order. Ticking the slip without counting is the most common shortcut, and it's where shortages slip through.</li>
+      <li><strong>Write down every difference.</strong> Shortages, extras, damage and substitutions go in the receiving log with the supplier's name, and get passed to whoever handles purchasing. A supplier who is short every month is easy to spot in a log and impossible to spot without one.</li>
+      <li><strong>Update the record the same day.</strong> Stock that is on the shelf but missing from the record gets ordered again.</li>
+      <li><strong>Put it away in its home.</strong> Move it to its labeled location, even if a nearer shelf is empty. "I'll sort it later" is how one item ends up living in four places.</li>
+    </ol>
+    <p>The invoice is checked later, usually by accounts payable, against the order and your receiving record. That check only works if the receiving record is accurate, which is one more reason to count properly at the bench.</p>
+
+    <h3>Storing stock so the next person can find it</h3>
+    <p>Once stock is on the shelf, storage decides how quickly someone can find it, and whether it is still usable when they do.</p>
+    <ul>
+      <li><strong>Put the most-used items where they are easiest to reach,</strong> at waist to shoulder height and near the door. Slow movers go higher, lower or further back.</li>
+      <li><strong>Use first-expired, first-out (FEFO) for anything with a date.</strong> Sterile supplies, reagents, test kits, batteries and some cleaning products should be arranged by expiry date, not delivery date, because a new delivery can expire sooner than what's already on the shelf. The World Health Organization's guide to good storage practice calls for <a href="https://www.bsigroup.com/globalassets/localfiles/en-th/gdp-gsdp/who-trs908-annex9-guidegoodstoragepractices.pdf">the "first expired/first out" principle</a>, and USAID's Global Health Supply Chain program tells storekeepers to <a href="https://www.ghsupplychain.org/sites/default/files/2021-05/StoragePractices.pdf">place products that expire first in front of products that expire later</a>. For items without dates, first-in, first-out is fine.</li>
+      <li><strong>Make expiry dates visible.</strong> Write them on the outside of cartons and on bin labels, so nobody has to open a box to check.</li>
+      <li><strong>Track what expires.</strong> AHRMM publishes a measure for <a href="https://www.ahrmm.org/system/files/media/file/2023/11/Patient-Safety-Expired-Products-Percentage-Total-Number-On-Hand-Products-in-Inventory.pdf">expired products as a share of all products on hand</a> and files it under patient safety. Outside healthcare the stakes are lower, but expired stock still costs money several times over: the original purchase, the replacement, and sometimes a disposal fee for regulated items like chemicals or batteries.</li>
+      <li><strong>Keep a marked spot for problems.</strong> Damaged, returned or recalled items need a labeled quarantine shelf, so they can't be issued by mistake.</li>
+    </ul>
+
+    <h2 id="issuing">Requesting and issuing: answering "who took it?"</h2>
+    <p>Issuing is the step most likely to break, because it is the one the most people touch. Receiving might be two trained staff. Issuing might be two hundred nurses, researchers, technicians and office staff, all in a hurry.</p>
+    <p>The goal is simple: every item that leaves the shelf should leave a record of what went, how many, to whom, and for which department or cost center. That record is what lets you refill on time, charge usage to the right budget, and answer questions later.</p>
+    <p><strong>Decide who can take stock, and how.</strong> Most organizations land on one of three models, and many mix them:</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Model</th><th>How it works</th><th>Trade-off</th></tr></thead>
+      <tbody>
+        <tr><td>Staffed counter</td><td>People ask, staff hand it over and record it</td><td>Most accurate, but needs someone at the counter</td></tr>
+        <tr><td>Request and deliver</td><td>People submit a request, the stockroom picks and delivers</td><td>Works well for planned needs and larger orders</td></tr>
+        <tr><td>Open shelves with a log</td><td>People help themselves and sign out what they take</td><td>Fast and convenient, but only as good as the log</td></tr>
+      </tbody>
+    </table></div>
+    <p>Universities often write the basics into policy. Texas A&amp;M's guidance, for example, says stock should be kept <a href="https://uas.tamu.edu/financial-reporting/afr/inventory-control.html">in secure locations with access only for authorized personnel</a>. The State of Maine's internal-control checklist asks whether <a href="https://www.maine.gov/osc/sites/maine.gov.osc/files/inline-files/inventorycycle.pdf">requisitions must be approved by a designated official</a> before stock is issued, and whether receiving, counting and record-keeping are done by different people. These controls protect the stockroom team as much as the organization. When a count comes up short, there is a record to check.</p>
+    <p><strong>Make the right way the easy way.</strong> A request process people avoid is worse than none, because it creates a false record. A few habits help:</p>
+    <ul>
+      <li>Keep the request short: item, quantity, name, department. Pre-fill anything you can.</li>
+      <li>Let regular users set up standing lists for things they order every week.</li>
+      <li>Handle urgent needs with a fast path that is still recorded, such as an "emergency pull" line on the sign-out sheet, rather than letting people skip the process.</li>
+      <li>Close the loop. If a request can't be filled, tell the requester when it will be, so they don't place a rush order of their own.</li>
+    </ul>
+    <p><strong>Watch for the warning signs.</strong> Private stashes in desk drawers and unit closets, frequent "I just grabbed one" conversations, and departments ordering directly from suppliers all mean the same thing: people have stopped trusting the stockroom to deliver. Fixing the issuing process usually brings that stock back into view.</p>
+
+    <h2 id="counting">Counting: keeping the records honest</h2>
+    <p>Even a well-run stockroom drifts. Items get miscounted, mis-shelved or taken without a record. Counting is how you catch the drift before people notice it as an empty bin.</p>
+    <p>Many supply rooms still do one big count a year, often because finance needs a year-end number. A full count is useful, but it usually means closing the room for a day or more. It also tells you the records were wrong without telling you when or why.</p>
+    <p><strong>Cycle counting</strong> spreads the work out. You count a small slice of the stockroom every week, so every item gets counted several times a year. The trade publication <em>Modern Materials Handling</em> reports practitioners seeing inventory accuracy <a href="https://www.mmh.com/article/rethink_cycle_counting_in_your_operations/features">rise from 75 or 80 percent to more than 99 percent</a> once cycle counting is well run. Those figures come from warehouses, but the method scales down to a supply room.</p>
+
+    <h3>Decide what to count most often</h3>
+    <p>Counting every item equally wastes time on things that rarely change. Most teams sort items into three groups, often called <strong>ABC classification</strong>:</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Group</th><th>What's in it</th><th>How often to count</th></tr></thead>
+      <tbody>
+        <tr><td>A items</td><td>The small group of items that make up most of your spending or usage</td><td>Most often, perhaps monthly</td></tr>
+        <tr><td>B items</td><td>The middle group</td><td>Quarterly</td></tr>
+        <tr><td>C items</td><td>The long tail of cheap, slow-moving items</td><td>Once or twice a year</td></tr>
+      </tbody>
+    </table></div>
+    <p>Cost isn't the only thing that matters. A cheap item can be critical: a replacement belt that keeps an air handler running, or a specific catheter size. Hospitals often combine the two views in an <strong>ABC-VEN</strong> analysis, which sorts items by cost and by whether they are vital, essential or non-essential. A peer-reviewed study at King Abdulaziz Medical City in Saudi Arabia describes using an <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11545607/">ABC-VEN matrix</a> as the backbone of a seven-year program to reduce supply waste. Whatever your setting, move critical items into your most-counted group even if they are inexpensive.</p>
+
+    <h3>Run each count so it means something</h3>
+    <ol>
+      <li><strong>Add quick counts when they are easy.</strong> Keep to your ABC schedule, and also count a bin whenever it is nearly empty or the room is quiet. Counting a nearly empty shelf takes seconds.</li>
+      <li><strong>Count blind.</strong> Give the counter the item and location, but not the quantity the record expects. People who know the expected number tend to find it.</li>
+      <li><strong>Separate counting from custody where you can.</strong> Texas A&amp;M's inventory guidance says counters <a href="https://uas.tamu.edu/financial-reporting/afr/inventory-control.html">should not also be the inventory custodian</a> or the person who keeps the records. In a small team, a colleague from another area can do spot checks.</li>
+      <li><strong>Recount before you adjust.</strong> When a count doesn't match, have a second person count again before changing the record.</li>
+      <li><strong>Record a likely cause for every adjustment.</strong> Was it a receiving mistake, a unit mix-up, an unrecorded pull? If the same cause keeps appearing, the step behind it needs fixing.</li>
+      <li><strong>Have someone else approve adjustments.</strong> Public-sector control checklists, like the <a href="https://www.maine.gov/osc/sites/maine.gov.osc/files/inline-files/inventorycycle.pdf">State of Maine's</a>, ask that adjustments to inventory records be approved by a designated official.</li>
+    </ol>
+
+    <h3>Set sensible tolerances</h3>
+    <p>A perfect match on every item is rarely realistic. Being two gloves off on a shelf of 2,000 is a different problem from being one controlled item short. Many teams set a <strong>tolerance</strong> for each group: no variance at all on expensive, controlled or critical items, and a small allowance on cheap, high-volume items such as gloves, fasteners or pens. A count inside its tolerance counts as a match. A count outside it gets a recount and a cause.</p>
+    <p>Then track one number over time: the share of counted items that matched the record within tolerance. A rising number means setup, receiving and issuing are working. A flat or falling number usually has its explanation in your adjustment notes.</p>
+
+    <h2 id="outgrown">Signs you've outgrown spreadsheets and paper logs</h2>
+    <p>Spreadsheets and sign-out sheets are a sensible way to run a small supply room. They are cheap, everyone knows how to use them, and for a few hundred items in one room with one or two people in charge, they can work for years.</p>
+    <p>They also fail quietly. Each mistyped quantity or forgotten sign-out makes the file slightly less accurate, and nothing flags it. Raymond Panko, a University of Hawaii researcher who has studied spreadsheet errors for decades, notes that every empirical study in the field has <a href="https://arxiv.org/pdf/1602.02601">found errors at rates few would call acceptable</a>. His explanation is simple: people make errors at predictable rates, and a spreadsheet has no built-in way to catch them. A paper log that someone retypes at the end of the day adds a second chance for the same kind of slip.</p>
+    <p>Tick each statement that sounds familiar. Your score updates as you go.</p>
+
+    <ul class="checklist" id="checklist">
+      <li><label><input type="checkbox"> More than one person updates the stock spreadsheet, and you sometimes find two versions of it.</label></li>
+      <li><label><input type="checkbox"> Paper sign-out sheets are typed in later, or sometimes not at all.</label></li>
+      <li><label><input type="checkbox"> You can't say who took a specific item last week without asking around.</label></li>
+      <li><label><input type="checkbox"> Staff check the shelf rather than the record before promising something is in stock.</label></li>
+      <li><label><input type="checkbox"> Reorders happen when someone notices an empty bin, because nobody can see when stock reaches its reorder point.</label></li>
+      <li><label><input type="checkbox"> You've placed rush orders for items that turned out to be in another room or closet.</label></li>
+      <li><label><input type="checkbox"> Expired or obsolete stock turns up during counts, and nobody knew it was there.</label></li>
+      <li><label><input type="checkbox"> The year-end count takes days, and the adjustment is large enough to need an explanation.</label></li>
+      <li><label><input type="checkbox"> You stock items in more than one room, building or campus, and moving stock between them isn't recorded.</label></li>
+      <li><label><input type="checkbox"> Departments want their usage charged to their own budgets, and working that out takes hours.</label></li>
+      <li><label><input type="checkbox"> Only one person really understands the spreadsheet, and things slow down when they're away.</label></li>
+    </ul>
+
+    <div class="score" id="score" aria-live="polite">
+      <b id="score-num">0 of 11</b> <span id="score-head">sound familiar</span>
+      <div class="bar"><i id="score-bar"></i></div>
+      <span id="score-text">Tick the statements above to see where your stockroom stands.</span>
+    </div>
+
+    <p><strong>How to read your score:</strong></p>
+    <ul>
+      <li><strong>0 to 3:</strong> Your current system is probably fine. Tighten setup and receiving, start cycle counting, and check again in six months.</li>
+      <li><strong>4 to 7:</strong> Spreadsheets are now costing more in staff time than they save in software fees. Start tracking what the gaps cost you (the next section shows how).</li>
+      <li><strong>8 or more:</strong> The records can no longer be trusted, and people have likely started working around them. It's time for a system built for stockrooms.</li>
+    </ul>
+
+    <h2 id="budget">Making the case to whoever approves the budget</h2>
+    <p>If you run the stockroom, you already know where the time goes. The person who signs off on the budget usually doesn't, because an unreliable stockroom rarely shows up as one big line item. It shows up as small costs spread across many departments.</p>
+    <p>Your own numbers will persuade them more than any industry average. Spend two to four weeks tracking these five costs, then put them on one page:</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Cost</th><th>What to track</th><th>Where to find it</th></tr></thead>
+      <tbody>
+        <tr><td>Time spent searching</td><td>Minutes staff spend looking for items or checking other rooms</td><td>A tally sheet by the door, or a short survey of regular users</td></tr>
+        <tr><td>Rush and duplicate orders</td><td>Orders placed urgently, or for items later found in stock</td><td>Purchasing records, receiving log</td></tr>
+        <tr><td>Expired and obsolete stock</td><td>Value of items written off, plus any disposal fees</td><td>Count sheets, disposal records</td></tr>
+        <tr><td>Count adjustments</td><td>Value of the gap between records and shelves at each count</td><td>Year-end count, cycle-count notes</td></tr>
+        <tr><td>Admin time</td><td>Hours spent retyping logs, reconciling spreadsheets and working out department charges</td><td>Your team's own estimate</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>Turn minutes into money</h3>
+    <p>Time is the cost leaders find easiest to dismiss, so show the arithmetic. Here is an illustrative example. Replace every number with your own.</p>
+    <div class="callout formula">
+      <div class="label">Illustrative example</div>
+      <ul>
+        <li>40 staff use the supply room regularly.</li>
+        <li>Your tally shows each loses about 10 minutes a week looking for items or checking other locations.</li>
+        <li>That is 400 minutes, or about 6.7 hours, a week.</li>
+        <li>Over 48 working weeks, that comes to roughly 320 hours a year.</li>
+        <li>At a loaded labor cost of $40 an hour, that's about <strong>$12,800 a year</strong> in searching time alone, before rush orders, write-offs or admin time.</li>
+      </ul>
+    </div>
+    <p>One number like that, built from your own tally, usually gets more attention than a page of complaints.</p>
+
+    <h3>Agree on how you'll measure success</h3>
+    <p>Before asking for money, agree with your approver on a few measures you will track before and after any change. AHRMM's <a href="https://www.ahrmm.org/keys">supply chain performance indicators</a> are a useful reference for healthcare teams, and the same ideas apply elsewhere:</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Measure</th><th>What it tells you</th><th>Which way is better</th></tr></thead>
+      <tbody>
+        <tr><td>Count accuracy</td><td>Share of counted items that matched the record within tolerance</td><td>Higher</td></tr>
+        <tr><td>Stockout rate</td><td>Share of requests that couldn't be filled from stock, taken from your request or sign-out log</td><td>Lower</td></tr>
+        <tr><td>Expired stock</td><td>Value or share of stock written off as expired</td><td>Lower</td></tr>
+        <tr><td>Inventory turns</td><td>How many times a year stock is used and replaced</td><td>Higher, within reason</td></tr>
+        <tr><td>Rush orders</td><td>Share of orders placed as urgent</td><td>Lower</td></tr>
+      </tbody>
+    </table></div>
+    <p>A few tips for the conversation itself:</p>
+    <ul>
+      <li><strong>Lead with time, then money.</strong> Hospital leaders care about time away from patients, campus leaders about time away from teaching and research, and office leaders about time away from project work.</li>
+      <li><strong>Name the risks your approver owns.</strong> An expired sterile item, a missing part that delays a repair, or a spending audit you can't answer all land on their desk eventually.</li>
+      <li><strong>Ask for a defined trial.</strong> Propose one stockroom for one quarter or semester, with today's numbers as the baseline. A small, measurable start is much easier to approve than a full rollout.</li>
+    </ul>
+
+    <section class="product">
+      <h2 id="tallyroom">Where Tallyroom fits</h2>
+      <p>Everything in this guide works on paper. Clear item records, labeled homes, careful receiving, recorded issuing and regular counts will improve any stockroom. What changes as you grow is how much effort it takes to keep all of that true.</p>
+      <p>Tallyroom is stockroom software built for supply rooms in campuses, hospitals and large organizations. It keeps the practices in this guide running without the retyping:</p>
+      <ul>
+        <li><strong>One record per item,</strong> with units, locations, reorder points and par levels for central stores and every satellite closet, shared by everyone instead of saved in someone's spreadsheet.</li>
+        <li><strong>Receiving against the order,</strong> so shortages and damage are logged at the bench and stock appears in the record the moment it is put away.</li>
+        <li><strong>Requests and sign-outs</strong> by phone, kiosk or counter, each one tied to a person and a department, so "who took it?" always has an answer.</li>
+        <li><strong>Low-stock alerts</strong> when an item reaches its reorder point, instead of when someone finds an empty bin.</li>
+        <li><strong>Built-in cycle counts</strong> that tell you what to count next and keep a note of every adjustment and its reason.</li>
+        <li><strong>Department reports</strong> that show usage and charges by cost center, ready for the budget conversation.</li>
+      </ul>
+      <p>If four or more statements on the checklist sounded familiar, Tallyroom is worth a look. Start with one stockroom, measure it against the costs you tracked, and decide from there.</p>
+    </section>
+
+    <div class="notes">
+      <h2 id="questions">Open questions for the client <span class="spec-tag">Spec note</span></h2>
+      <ul>
+        <li><strong>Product features.</strong> The Tallyroom section describes features in general terms. Please confirm which exist today (kiosk sign-out, transfers between central stores and satellite closets, chargebacks by cost center, guided cycle counts) and the names you use for them.</li>
+        <li><strong>A supply room example.</strong> The cycle-counting accuracy figures come from warehouse operations. Is there a customer or practitioner who could share a supply room before-and-after we could quote?</li>
+        <li><strong>Healthcare compliance depth.</strong> Should the guide go further into accreditation requirements for sterile supplies, or stay general so it also works for campus and corporate readers?</li>
+        <li><strong>Terminology.</strong> Do your customers say "par level," "max" or "target level"? I've used "par level" and "reorder point" and can match your product's wording.</li>
+        <li><strong>Call to action.</strong> What should the final line point to: a demo, a free trial or another guide in the library?</li>
+      </ul>
+
+      <h2 id="sources">Sources</h2>
+      <ol class="sources">
+        <li>Richardson, D. M., Rupp, V. A., Long, K. R., et al. "<a href="https://healthdesign.org/system/files/Richardson_Rupp_Long_Urquhart_Ricart_Newcomb_Myers_Kane-2014-CHD-KPS.pdf">Using Lean Methodology to Decrease Wasted RN Time in Seeking Supplies in Emergency Departments</a>." <em>Journal of Nursing Administration</em> 44(11), 2014, pp. 606&ndash;611. Summary hosted by The Center for Health Design.</li>
+        <li>University of California Office of the President. "<a href="https://policy.ucop.edu/doc/3220481">Business and Finance Bulletin on university inventories</a>."</li>
+        <li>AHRMM. "<a href="https://www.ahrmm.org/setting-par-levels">Setting PAR Levels</a>."</li>
+        <li>NC State University Supply Chain Resource Cooperative. "<a href="https://scm.ncsu.edu/?p=479">Reorder Point Formula: Inventory Management Models, A Tutorial</a>."</li>
+        <li>Carter, A. "<a href="https://dair.nps.edu/handle/123456789/2188">Two-Bin Kanban: Ordering Impact at Navy Medical Center San Diego</a>." Naval Postgraduate School, 2016.</li>
+        <li>University of North Carolina at Chapel Hill. "<a href="https://policies.unc.edu/TDClient/2833/Portal/KB/ArticleDet?ID=131547">710.1 Procedure on Receiving Purchased Items</a>."</li>
+        <li>Western University. "<a href="https://www.uwo.ca/finance/procurement/customs/receiving_of_shipments.html">Receiving of Shipments</a>."</li>
+        <li>World Health Organization. "<a href="https://www.bsigroup.com/globalassets/localfiles/en-th/gdp-gsdp/who-trs908-annex9-guidegoodstoragepractices.pdf">Guide to good storage practices for pharmaceuticals</a>," Technical Report Series No. 908, Annex 9.</li>
+        <li>USAID Global Health Supply Chain Program. "<a href="https://www.ghsupplychain.org/sites/default/files/2021-05/StoragePractices.pdf">Storage Practices</a>."</li>
+        <li>AHRMM. "<a href="https://www.ahrmm.org/system/files/media/file/2023/11/Patient-Safety-Expired-Products-Percentage-Total-Number-On-Hand-Products-in-Inventory.pdf">Expired Products as a Percentage of Total Number of On-Hand Products in Inventory</a>."</li>
+        <li>Texas A&amp;M University. "<a href="https://uas.tamu.edu/financial-reporting/afr/inventory-control.html">Inventory Control and Valuation Guidance</a>."</li>
+        <li>State of Maine, Office of the State Controller. "<a href="https://www.maine.gov/osc/sites/maine.gov.osc/files/inline-files/inventorycycle.pdf">Inventory cycle internal control questionnaire</a>."</li>
+        <li><em>Modern Materials Handling</em>. "<a href="https://www.mmh.com/article/rethink_cycle_counting_in_your_operations/features">Rethink Cycle Counting in Your Operations</a>."</li>
+        <li>Alanazi, M. Q., Alkhadhairi, E. K., Alrumi, W. H., &amp; Alajlan, S. A. "<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11545607/">Reducing Pharmaceutical and Non-Pharmaceutical Inventory Waste in Tertiary Hospital: Impact of ABC-VEN Analysis in a Zero-Waste Strategy Over 7 Years</a>." <em>Risk Management and Healthcare Policy</em> 17, 2024, pp. 2659&ndash;2675.</li>
+        <li>Panko, R. "<a href="https://arxiv.org/pdf/1602.02601">What We Don't Know About Spreadsheet Errors Today: The Facts, Why We Don't Believe Them, and What We Need to Do</a>." arXiv, 2016.</li>
+        <li>AHRMM. "<a href="https://www.ahrmm.org/keys">Keys for Excellence: supply chain key performance indicators</a>."</li>
+      </ol>
+    </div>
+
+  </article>
+</div>
+
+<footer>
+  <div class="site-inner">
+    <span>Spec writing sample by Nijandhan Muthu, 2026.</span>
+    <span>Tallyroom is a fictional brand created for this portfolio piece.</span>
+  </div>
+</footer>
+
+<script>
+  // Checklist score
+  (function(){
+    var boxes = document.querySelectorAll('#checklist input');
+    var num = document.getElementById('score-num');
+    var bar = document.getElementById('score-bar');
+    var text = document.getElementById('score-text');
+    function update(){
+      var n = 0; boxes.forEach(function(b){ if(b.checked) n++; });
+      num.textContent = n + ' of ' + boxes.length;
+      bar.style.width = (n / boxes.length * 100) + '%';
+      if(n === 0){ text.textContent = 'Tick the statements above to see where your stockroom stands.'; bar.style.background = '#5eead4'; }
+      else if(n <= 3){ text.textContent = 'Your current system is probably fine. Tighten setup and receiving, start cycle counting, and check again in six months.'; bar.style.background = '#5eead4'; }
+      else if(n <= 7){ text.textContent = 'Spreadsheets are now costing more in staff time than they save. Start tracking what the gaps cost you.'; bar.style.background = '#fbbf24'; }
+      else { text.textContent = 'Your records can no longer be trusted, and people are likely working around them. It’s time for a system built for stockrooms.'; bar.style.background = '#fb923c'; }
+    }
+    boxes.forEach(function(b){ b.addEventListener('change', update); });
+  })();
+
+  // Table of contents highlight
+  (function(){
+    var links = Array.prototype.slice.call(document.querySelectorAll('nav.toc a'));
+    var targets = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+    if(!('IntersectionObserver' in window)) return;
+    var current = null;
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ current = e.target.id; } });
+      links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#' + current); });
+    }, {rootMargin:'0px 0px -70% 0px'});
+    targets.forEach(function(t){ if(t) io.observe(t); });
+  })();
+</script>
+</body>
+</html>
