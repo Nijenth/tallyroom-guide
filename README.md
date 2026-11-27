@@ -1,6 +1,6 @@
 # The Stockroom You Can Trust: a Tallyroom guide (writing sample)
 
-**Live page:** https://nijenth.github.io/tallyroom-guide/
+**Live page:** https://YOUR-USERNAME.github.io/tallyroom-guide/
 
 A long-form B2B guide on running a trustworthy stockroom: knowing what you have, where it is, and who took it. It's written for the people who run supply rooms in campuses, hospitals and large organizations, and for the leaders who approve their budgets.
 
@@ -25,9 +25,23 @@ This is a **spec writing sample** by Nijandhan Muthu. Tallyroom is a fictional s
 7. Making the case for budget: a worked cost example and KPIs
 8. Where the product fits
 
+## The full funnel
+
+The guide is the lead magnet in a complete B2B SaaS funnel: https://nijenth.github.io/tallyroom-guide/funnel/
+
+1. **Ads** (`/ads/`): four LinkedIn ads, each testing a different angle
+2. **Opt-in** (`/get-guide/`): a LinkedIn Lead Gen Form and an opt-in page
+3. **Guide** (`/`): the long-form guide
+4. **Emails** (`/emails/`): four nurture emails over nine days
+5. **Demo page** (`/demo/`): a landing page with one action, planning a one-room pilot
+
 ## Files
 
-- `index.html`: the complete guide as a single self-contained page, with inline SVG diagrams and an interactive checklist. No build step is needed.
+- `index.html`: the complete guide, with inline SVG diagrams, an interactive checklist and a cost calculator
+- `funnel/`, `ads/`, `get-guide/`, `emails/`, `demo/`: the funnel pages
+- `assets/site.css`: shared styles for the funnel pages
+
+No build step is needed.
 
 ---
 

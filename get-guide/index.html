@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get the free guide | Tallyroom funnel (spec project)</title>
+<meta name="description" content="Opt-in page for the Tallyroom stockroom guide (spec project).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="spec"><strong>Spec portfolio project</strong> by Nijandhan Muthu. Tallyroom is a fictional brand.</div>
+<nav class="fnav" aria-label="Funnel pages"><div class="fnav-inner">
+<a class="brand" href="../funnel/"><svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#0f766e"/><g stroke="#fff" stroke-width="2.2" stroke-linecap="round"><line x1="8" y1="8" x2="8" y2="20"/><line x1="12" y1="8" x2="12" y2="20"/><line x1="16" y1="8" x2="16" y2="20"/><line x1="20" y1="8" x2="20" y2="20"/><line x1="6" y1="17" x2="22" y2="11"/></g></svg> Tallyroom funnel</a>
+<ol><li><a href="../funnel/">Overview</a></li><li><a href="../ads/">Ads</a></li><li><a href="../get-guide/" aria-current="page">Opt-in</a></li><li><a href="../">Guide</a></li><li><a href="../emails/">Emails</a></li><li><a href="../demo/">Demo page</a></li></ol>
+</div></nav>
+
+<header class="wrap page-head" style="padding-bottom:0">
+  <div class="eyebrow">Step 2 · Opt-in</div>
+  <p class="note" style="max-width:720px">Most readers sign up inside LinkedIn with a Lead Gen Form. This page catches everyone else, from search, email and partner links. The page itself starts below.</p>
+</header>
+<section class="wrap">
+  <div class="optin">
+    <div>
+      <div class="eyebrow">Free guide for supply room teams</div>
+      <h1>The Stockroom You Can Trust</h1>
+      <p class="lede">A free, practical guide for supply room teams in hospitals, universities and large organizations.</p>
+      <p style="font-weight:600;color:var(--ink);margin-bottom:4px">Inside the guide:</p>
+      <ul class="checks">
+        <li>Par levels and reorder points, with a worked example and a chart</li>
+        <li>A five-step receiving routine that stops errors at the bench</li>
+        <li>Cycle counting that works: what to count first, blind counts and tolerances</li>
+        <li>An 11-point checklist to see whether you've outgrown spreadsheets</li>
+        <li>A five-cost table to take to your next budget meeting</li>
+      </ul>
+    </div>
+    <div>
+      <div class="cover"><div class="eyebrow">Tallyroom guide</div><div class="t">The Stockroom You Can Trust</div><p class="note" style="margin:0">What you have, where it is, and who took it · 15-minute read</p></div>
+      <form class="card form" id="optin-form" novalidate>
+        <label for="fn">First name</label><input id="fn" type="text" autocomplete="off">
+        <label for="em">Work email</label><input id="em" type="email" autocomplete="off">
+        <label for="org">Organization type</label>
+        <select id="org"><option>Hospital</option><option>University</option><option>Other</option></select>
+        <button class="btn" type="submit">Send me the guide</button>
+        <small>Free. No sales call unless you ask for one.</small>
+        <div class="demo-msg" id="demo-msg">This is a portfolio demo, so nothing is sent or stored. <a href="../">Read the guide here.</a></div>
+      </form>
+    </div>
+  </div>
+</section>
+<section class="wrap section">
+  <div class="two">
+    <div>
+      <h2>Inside LinkedIn: the Lead Gen Form</h2>
+      <p>Readers who click an ad never leave the feed. LinkedIn prefills their details, so signing up takes one tap.</p>
+      <ul class="bul">
+        <li><strong>Form headline:</strong> Get the free stockroom guide</li>
+        <li><strong>Privacy line:</strong> We'll email you the guide and four short follow-ups. Unsubscribe anytime.</li>
+        <li><strong>Thank-you screen:</strong> Your guide is ready, with a "Read the guide" button</li>
+      </ul>
+    </div>
+    <div class="leadgen" aria-label="Mockup of the LinkedIn Lead Gen Form">
+      <header>Get the free stockroom guide</header>
+      <div class="body">
+        <p style="font-size:13.5px;color:#444;margin:0 0 12px">A practical guide to knowing what you have, where it is and who took it. Worked examples, an 11-point checklist and a cost table for your next budget meeting.</p>
+        <div class="field"><label>First name</label><div class="val">Jordan</div></div>
+        <div class="field"><label>Work email</label><div class="val">jordan@example.org</div></div>
+        <div class="field"><label>Job title</label><div class="val">Materials Manager</div></div>
+        <div class="field"><label>Organization</label><div class="val">Example Health</div></div>
+        <p class="priv">We'll email you the guide and four short follow-ups. Unsubscribe anytime.</p>
+        <div class="submit">Submit</div>
+      </div>
+    </div>
+  </div>
+  <p class="note" style="margin-top:12px">The details in the form mockup are placeholders.</p>
+</section>
+<div class="wrap"><div class="pager"><a href="../ads/" class="prev"><span>Back: step 1</span>The ads</a><a style="text-align:right" href="../" class="next"><span>Next: step 3</span>The guide</a></div></div>
+
+<footer class="site"><div class="wrap"><span>Spec portfolio project by Nijandhan Muthu, 2026.</span><span>Tallyroom is a fictional brand. Product claims, prices and proof are placeholders.</span></div></footer>
+<script>
+document.getElementById('optin-form').addEventListener('submit', function(e){ e.preventDefault(); document.getElementById('demo-msg').style.display='block'; });
+</script>
+</body>
+</html>

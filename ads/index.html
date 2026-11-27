@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinkedIn ads | Tallyroom funnel (spec project)</title>
+<meta name="description" content="Four LinkedIn ads for Tallyroom, a fictional stockroom software brand.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="spec"><strong>Spec portfolio project</strong> by Nijandhan Muthu. Tallyroom is a fictional brand.</div>
+<nav class="fnav" aria-label="Funnel pages"><div class="fnav-inner">
+<a class="brand" href="../funnel/"><svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#0f766e"/><g stroke="#fff" stroke-width="2.2" stroke-linecap="round"><line x1="8" y1="8" x2="8" y2="20"/><line x1="12" y1="8" x2="12" y2="20"/><line x1="16" y1="8" x2="16" y2="20"/><line x1="20" y1="8" x2="20" y2="20"/><line x1="6" y1="17" x2="22" y2="11"/></g></svg> Tallyroom funnel</a>
+<ol><li><a href="../funnel/">Overview</a></li><li><a href="../ads/" aria-current="page">Ads</a></li><li><a href="../get-guide/">Opt-in</a></li><li><a href="../">Guide</a></li><li><a href="../emails/">Emails</a></li><li><a href="../demo/">Demo page</a></li></ol>
+</div></nav>
+
+<header class="wrap page-head">
+  <div class="eyebrow">Step 1 · LinkedIn ads</div>
+  <h1>Four ads, four reasons to care</h1>
+  <p class="lede">Each ad tests a different trigger and sends people to the free guide. LinkedIn is the main channel because supply and materials managers can be targeted by job title, industry and organization size. Each hook sits in the first two lines, before the "see more" cut-off.</p>
+</header>
+<section class="wrap section" style="padding-top:4px">
+<div class="ads">
+<div><div class="ad-label"><h3>Ad 1: The stockout trap</h3><span class="tag">Operational failure</span></div><div class="li">
+  <div class="li-top"><div class="li-logo"><svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#0f766e"/><g stroke="#fff" stroke-width="2.2" stroke-linecap="round"><line x1="8" y1="8" x2="8" y2="20"/><line x1="12" y1="8" x2="12" y2="20"/><line x1="16" y1="8" x2="16" y2="20"/><line x1="20" y1="8" x2="20" y2="20"/><line x1="6" y1="17" x2="22" y2="11"/></g></svg></div><div><div class="li-co">Tallyroom</div><div class="li-meta">Promoted</div></div></div>
+  <div class="li-text">Monday's count: 31 boxes of gloves in the supply room. The following Tuesday: zero, with the next delivery still days away.<span class="rest">
+
+Here's how it happens. Your team counts once a week and reorders only the items below 30. Gloves at 31 get skipped, and a week of normal use empties the shelf before the order can arrive.
+
+Our free guide walks through the fix with the math worked out, plus a chart of both weeks.</span></div>
+  <div class="li-media"><svg viewBox="0 0 770 320" style="padding:10px 6px 2px" role="img" aria-label="Line chart of glove boxes on the shelf over ten working days. Ordering up to par every Monday keeps stock between 10 and 42 boxes. Ordering only below 30 boxes skips the first Monday at 31 boxes, then runs out from Tuesday to Thursday of week two.">
+        <g font-family="Inter, Arial, sans-serif" font-size="12">
+          <!-- stockout shading -->
+          <rect x="360" y="40" width="170" height="210" fill="#fbe9df"/>
+          <text x="445" y="104" text-anchor="middle" fill="#c2410c" font-weight="600" font-size="12.5">Out of stock</text>
+          <text x="445" y="120" text-anchor="middle" fill="#c2410c" font-size="12">about 3 days</text>
+          <!-- grid -->
+          <g stroke="#ece9e2" stroke-width="1">
+            <line x1="50" y1="250" x2="650" y2="250"/><line x1="50" y1="205" x2="650" y2="205"/><line x1="50" y1="130" x2="650" y2="130"/><line x1="50" y1="40" x2="650" y2="40"/>
+          </g>
+          <g fill="#5f6d71" text-anchor="end">
+            <text x="42" y="254">0</text><text x="42" y="209">15</text><text x="42" y="134">40</text><text x="42" y="44">70</text>
+          </g>
+          <!-- reference lines -->
+          <line x1="50" y1="70" x2="650" y2="70" stroke="#0f766e" stroke-dasharray="4 4" stroke-width="1.2"/>
+          <text x="658" y="74" fill="#0f766e" font-weight="600">Par 60</text>
+          <line x1="50" y1="160" x2="650" y2="160" stroke="#8a948f" stroke-dasharray="4 4" stroke-width="1.2"/>
+          <text x="658" y="157" fill="#5f6d71" font-weight="600">Reorder</text><text x="658" y="172" fill="#5f6d71" font-weight="600">point 30</text>
+          <!-- series: gate (coral) -->
+          <polyline points="50,157 350,247 360,250 530,250 530,73 650,109" fill="none" stroke="#c2410c" stroke-width="2.6" stroke-linejoin="round"/>
+          <!-- series: par (teal) -->
+          <polyline points="50,166 230,220 230,124 530,214 530,124 650,160" fill="none" stroke="#0f766e" stroke-width="2.6" stroke-linejoin="round"/>
+          <!-- annotations -->
+          <circle cx="50" cy="157" r="4" fill="#c2410c"/>
+          <text x="58" y="148" fill="#c2410c">31: no order placed</text>
+          <circle cx="230" cy="124" r="4" fill="#0f766e"/>
+          <text x="238" y="118" fill="#0f766e">Delivery: 42, not 60</text>
+          <circle cx="530" cy="73" r="4" fill="#c2410c"/>
+          <!-- x axis -->
+          <g fill="#5f6d71" text-anchor="middle">
+            <text x="50" y="272" font-weight="600" fill="#1c2628">Mon</text><text x="110" y="272">Tue</text><text x="170" y="272">Wed</text><text x="230" y="272">Thu</text><text x="290" y="272">Fri</text>
+            <text x="350" y="272" font-weight="600" fill="#1c2628">Mon</text><text x="410" y="272">Tue</text><text x="470" y="272">Wed</text><text x="530" y="272">Thu</text><text x="590" y="272">Fri</text>
+            <text x="650" y="272" font-weight="600" fill="#1c2628">Mon</text>
+          </g>
+          <text x="50" y="300" fill="#5f6d71">Boxes on the shelf &middot; bold days are weekly checks &middot; deliveries arrive 3 working days after an order</text>
+        </g>
+      </svg></div>
+  <div class="li-foot"><div><div class="li-head">The reorder rule behind your stockouts</div><div class="li-url">tallyroom.com</div></div><span class="li-btn">Download</span></div>
+  <div class="li-react"><span>👍 Like</span><span>· 💬 Comment</span><span>· ↗ Repost</span></div>
+</div><p class="ad-notes"><b>Why it works:</b> a specific, slightly puzzling number. Managers who count weekly will recognize the rule, and the chart makes the problem visible.</p></div>
+<div><div class="ad-label"><h3>Ad 2: The costs nobody totals</h3><span class="tag">Money</span></div><div class="li">
+  <div class="li-top"><div class="li-logo"><svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#0f766e"/><g stroke="#fff" stroke-width="2.2" stroke-linecap="round"><line x1="8" y1="8" x2="8" y2="20"/><line x1="12" y1="8" x2="12" y2="20"/><line x1="16" y1="8" x2="16" y2="20"/><line x1="20" y1="8" x2="20" y2="20"/><line x1="6" y1="17" x2="22" y2="11"/></g></svg></div><div><div class="li-co">Tallyroom</div><div class="li-meta">Promoted</div></div></div>
+  <div class="li-text">Add up last year's rush freight on supplies. Then the expired stock you threw out. Then the orders placed for items already sitting in another room.<span class="rest">
+
+Most supply rooms never see that total, because each cost lands on a different budget line.
+
+Our free guide shows how to track five hidden stockroom costs in two to four weeks, on one page you can take to your director.</span></div>
+  <div class="li-media"><svg viewBox="0 0 600 314" role="img" aria-label="Table of five stockroom costs with rush orders and expired stock highlighted">
+<rect width="600" height="314" fill="#fbfaf7"/>
+<text x="30" y="44" font-family="Georgia,serif" font-size="24" font-weight="700" fill="#1c2628">Five costs your budget can't see</text>
+<g font-family="Inter,Arial,sans-serif" font-size="16">
+<rect x="30" y="66" width="540" height="40" rx="8" fill="#fff" stroke="#e4e1da"/><text x="48" y="92" fill="#2f3b3e">Time spent searching</text>
+<rect x="30" y="112" width="540" height="40" rx="8" fill="#fbe9df" stroke="#c2410c"/><text x="48" y="138" fill="#1c2628" font-weight="600">Rush and duplicate orders</text><text x="552" y="138" text-anchor="end" fill="#c2410c" font-weight="700">$ ?</text>
+<rect x="30" y="158" width="540" height="40" rx="8" fill="#fbe9df" stroke="#c2410c"/><text x="48" y="184" fill="#1c2628" font-weight="600">Expired and obsolete stock</text><text x="552" y="184" text-anchor="end" fill="#c2410c" font-weight="700">$ ?</text>
+<rect x="30" y="204" width="540" height="40" rx="8" fill="#fff" stroke="#e4e1da"/><text x="48" y="230" fill="#2f3b3e">Count adjustments</text>
+<rect x="30" y="250" width="540" height="40" rx="8" fill="#fff" stroke="#e4e1da"/><text x="48" y="276" fill="#2f3b3e">Admin time</text>
+</g></svg></div>
+  <div class="li-foot"><div><div class="li-head">Five stockroom costs your budget can't see</div><div class="li-url">tallyroom.com</div></div><span class="li-btn">Download</span></div>
+  <div class="li-react"><span>👍 Like</span><span>· 💬 Comment</span><span>· ↗ Repost</span></div>
+</div><p class="ad-notes"><b>Why it works:</b> it leads with hard costs that appear on invoices, which directors take more seriously than staff minutes.</p></div>
+<div><div class="ad-label"><h3>Ad 3: The drawer stash</h3><span class="tag">Behavior</span></div><div class="li">
+  <div class="li-top"><div class="li-logo"><svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#0f766e"/><g stroke="#fff" stroke-width="2.2" stroke-linecap="round"><line x1="8" y1="8" x2="8" y2="20"/><line x1="12" y1="8" x2="12" y2="20"/><line x1="16" y1="8" x2="16" y2="20"/><line x1="20" y1="8" x2="20" y2="20"/><line x1="6" y1="17" x2="22" y2="11"/></g></svg></div><div><div class="li-co">Tallyroom</div><div class="li-meta">Promoted</div></div></div>
+  <div class="li-text">Open the drawers at a busy nurses' station and you might find it: 14 boxes of gloves, off the record, and the reason the supply room keeps running short.<span class="rest">
+
+Staff stash supplies after they've found an empty bin one too many times. Each stash makes the records less accurate for the next person, and the cycle speeds up.
+
+Free guide: how to rebuild a stockroom your staff will rely on again.</span></div>
+  <div class="li-media"><svg viewBox="0 0 600 314" role="img" aria-label="Illustration of an open drawer full of glove boxes">
+<rect width="600" height="314" fill="#efe9dc"/>
+<rect x="60" y="60" width="300" height="230" rx="6" fill="#d9cfbb"/>
+<rect x="60" y="60" width="300" height="70" rx="6" fill="#cbbfa6"/>
+<rect x="175" y="88" width="70" height="10" rx="5" fill="#9c8f74"/>
+<rect x="40" y="150" width="340" height="140" rx="6" fill="#f7f3ea" stroke="#b9ad93" stroke-width="2"/>
+<rect x="40" y="150" width="340" height="18" fill="#e2d9c6"/>
+<g font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="#0f766e" text-anchor="middle">
+<rect x="58" y="182" width="70" height="44" rx="3" fill="#e3f1ef" stroke="#0f766e"/><text x="93" y="208">GLOVES M</text>
+<rect x="134" y="182" width="70" height="44" rx="3" fill="#e3f1ef" stroke="#0f766e"/><text x="169" y="208">GLOVES M</text>
+<rect x="210" y="182" width="70" height="44" rx="3" fill="#e3f1ef" stroke="#0f766e"/><text x="245" y="208">GLOVES M</text>
+<rect x="286" y="182" width="76" height="44" rx="3" fill="#e3f1ef" stroke="#0f766e"/><text x="324" y="208">GLOVES L</text>
+<rect x="72" y="232" width="70" height="44" rx="3" fill="#e3f1ef" stroke="#0f766e"/><text x="107" y="258">GLOVES M</text>
+<rect x="148" y="232" width="70" height="44" rx="3" fill="#e3f1ef" stroke="#0f766e"/><text x="183" y="258">GLOVES S</text>
+<rect x="224" y="232" width="70" height="44" rx="3" fill="#e3f1ef" stroke="#0f766e"/><text x="259" y="258">GLOVES M</text>
+</g>
+<g font-family="Georgia,serif" fill="#1c2628"><text x="400" y="132" font-size="30" font-weight="700">One drawer.</text><text x="400" y="170" font-size="30" font-weight="700">Full of gloves.</text></g>
+<text x="400" y="206" font-family="Inter,Arial,sans-serif" font-size="17" fill="#c2410c" font-weight="600">None on the record.</text>
+</svg></div>
+  <div class="li-foot"><div><div class="li-head">Why staff stash supplies, and how to stop it</div><div class="li-url">tallyroom.com</div></div><span class="li-btn">Download</span></div>
+  <div class="li-react"><span>👍 Like</span><span>· 💬 Comment</span><span>· ↗ Repost</span></div>
+</div><p class="ad-notes"><b>Why it works:</b> a scene many hospital supply managers will recognize, told without blaming the staff.</p></div>
+<div><div class="ad-label"><h3>Ad 4: The expired box</h3><span class="tag">Risk</span></div><div class="li">
+  <div class="li-top"><div class="li-logo"><svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#0f766e"/><g stroke="#fff" stroke-width="2.2" stroke-linecap="round"><line x1="8" y1="8" x2="8" y2="20"/><line x1="12" y1="8" x2="12" y2="20"/><line x1="16" y1="8" x2="16" y2="20"/><line x1="20" y1="8" x2="20" y2="20"/><line x1="6" y1="17" x2="22" y2="11"/></g></svg></div><div><div class="li-co">Tallyroom</div><div class="li-meta">Promoted</div></div></div>
+  <div class="li-text">Somewhere behind the newest delivery, there may be a box of sterile supplies that expired last month.<span class="rest">
+
+It happens when new stock goes in front of old, or when nobody can see an expiry date without opening the carton. AHRMM files expired products on hand under patient safety.
+
+Our free guide covers first-expired, first-out storage and how to catch dated stock before it reaches a patient.</span></div>
+  <div class="li-media"><svg viewBox="0 0 600 314" role="img" aria-label="Shelf of supply boxes with one expired label circled in red">
+<rect width="600" height="314" fill="#f4f1ea"/>
+<rect x="30" y="118" width="540" height="10" fill="#b9ad93"/><rect x="30" y="236" width="540" height="10" fill="#b9ad93"/>
+<g font-family="Inter,Arial,sans-serif" font-size="11" fill="#5f6d71">
+<rect x="50" y="56" width="96" height="62" rx="3" fill="#fff" stroke="#cfc8b8"/><text x="60" y="78" font-weight="700" fill="#1c2628">STERILE</text><text x="60" y="94">EXP 2027-08</text>
+<rect x="156" y="56" width="96" height="62" rx="3" fill="#fff" stroke="#cfc8b8"/><text x="166" y="78" font-weight="700" fill="#1c2628">STERILE</text><text x="166" y="94">EXP 2027-06</text>
+<rect x="262" y="56" width="96" height="62" rx="3" fill="#fff" stroke="#cfc8b8"/><text x="272" y="78" font-weight="700" fill="#1c2628">STERILE</text><text x="272" y="94">EXP 2027-09</text>
+<rect x="368" y="56" width="96" height="62" rx="3" fill="#fff" stroke="#cfc8b8"/><text x="378" y="78" font-weight="700" fill="#1c2628">STERILE</text><text x="378" y="94">EXP 2027-05</text>
+<rect x="474" y="56" width="80" height="62" rx="3" fill="#fff" stroke="#cfc8b8"/><text x="484" y="78" font-weight="700" fill="#1c2628">SWABS</text><text x="484" y="94">EXP 2028-01</text>
+<rect x="50" y="174" width="96" height="62" rx="3" fill="#fff" stroke="#cfc8b8"/><text x="60" y="196" font-weight="700" fill="#1c2628">STERILE</text><text x="60" y="212">EXP 2027-02</text>
+<rect x="156" y="174" width="96" height="62" rx="3" fill="#fff" stroke="#cfc8b8"/><text x="166" y="196" font-weight="700" fill="#1c2628">STERILE</text><text x="166" y="212" fill="#c2410c" font-weight="700">EXP 2026-10</text>
+<rect x="262" y="174" width="96" height="62" rx="3" fill="#fff" stroke="#cfc8b8"/><text x="272" y="196" font-weight="700" fill="#1c2628">STERILE</text><text x="272" y="212">EXP 2027-07</text>
+<rect x="368" y="174" width="96" height="62" rx="3" fill="#fff" stroke="#cfc8b8"/><text x="378" y="196" font-weight="700" fill="#1c2628">STERILE</text><text x="378" y="212">EXP 2027-04</text>
+</g>
+<ellipse cx="204" cy="209" rx="56" ry="13" fill="none" stroke="#c2410c" stroke-width="3"/>
+<text x="474" y="196" font-family="Georgia,serif" font-size="20" font-weight="700" fill="#1c2628">Expired</text>
+<text x="474" y="220" font-family="Georgia,serif" font-size="20" font-weight="700" fill="#1c2628">last month.</text>
+<text x="300" y="290" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="15" fill="#5f6d71">Hidden behind newer stock.</text>
+</svg></div>
+  <div class="li-foot"><div><div class="li-head">Is expired stock hiding on your shelves?</div><div class="li-url">tallyroom.com</div></div><span class="li-btn">Download</span></div>
+  <div class="li-react"><span>👍 Like</span><span>· 💬 Comment</span><span>· ↗ Repost</span></div>
+</div><p class="ad-notes"><b>Why it works:</b> patient-safety risk is the one cost no hospital manager can ignore. Aimed at hospital audiences only.</p></div>
+</div>
+</section>
+<section class="wrap section">
+  <div class="two">
+    <div class="card" style="padding:22px 24px"><h3>What to test first</h3><p style="margin:0">Run ads 1 and 2 first, both aimed at supply and materials managers. One leads with an operational failure and the other with money, so the result shows which this audience responds to. Keep ads 3 and 4 for the second round.</p></div>
+    <div class="card" style="padding:22px 24px"><h3>On Meta</h3><p style="margin:0">The same angles would need shorter text and a stronger visual, such as a short video of someone opening an empty bin. This set is written for LinkedIn.</p></div>
+  </div>
+</section>
+<div class="wrap"><div class="pager"><a href="../funnel/" class="prev"><span>Back</span>Overview</a><a style="text-align:right" href="../get-guide/" class="next"><span>Next: step 2</span>The opt-in</a></div></div>
+
+<footer class="site"><div class="wrap"><span>Spec portfolio project by Nijandhan Muthu, 2026.</span><span>Tallyroom is a fictional brand. Product claims, prices and proof are placeholders.</span></div></footer>
+
+</body>
+</html>
