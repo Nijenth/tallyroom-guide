@@ -159,7 +159,14 @@
     figcaption{position:sticky;left:0;max-width:calc(100vw - 74px)}
   }
   @media print{
-    .spec,nav.toc,.score,.progress,.jumpbar,.calc{display:none}
+    @page{margin:16mm 15mm}
+    nav.toc,.score,.progress,.jumpbar,.calc{display:none}
+    .spec{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    h1,h2,h3{break-after:avoid;page-break-after:avoid}
+    figure,.table-wrap,.callout,.checklist li,tr,.product ul li{break-inside:avoid;page-break-inside:avoid}
+    p,li{orphans:3;widows:3}
+    .hero{padding-top:28px}
+    article h2{margin-top:40px}
     .layout{display:block}
     a{color:var(--ink)}
   }
