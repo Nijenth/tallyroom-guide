@@ -1,6 +1,6 @@
 # The Stockroom You Can Trust: a Tallyroom guide (writing sample)
 
-**Live page:** https://github.com/Nijenth/tallyroom-guide
+**Live page:** https://nijenth.github.io/tallyroom-guide/
 
 A long-form B2B guide on running a trustworthy stockroom: knowing what you have, where it is, and who took it. It's written for the people who run supply rooms in campuses, hospitals and large organizations, and for the leaders who approve their budgets.
 
